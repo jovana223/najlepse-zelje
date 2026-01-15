@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <title>Najlepše želje – Tvoja lična poruka</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
 :root{
 --yellow:#f7c600;
@@ -11,66 +12,101 @@
 --gold:#d4af37;
 --bg:#fff8e1;
 }
+
+*{box-sizing:border-box}
+
 body{
 margin:0;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 background:var(--bg);
 color:#3a1f00;
+overflow-x:hidden;
 }
+
+/* HEADER */
 header{
 background:linear-gradient(135deg,var(--yellow),var(--red));
 color:white;
-padding:36px 20px;
+padding:48px 20px;
 text-align:center;
 }
-header h1{margin:0;font-size:34px}
-header p{opacity:.95}
+header h1{
+margin:0;
+font-size:36px;
+animation:fadeDown 1s ease;
+}
+header p{
+opacity:.95;
+animation:fadeDown 1.4s ease;
+}
 
+/* HERO CARD */
 .hero{
 max-width:900px;
-margin:-30px auto 40px;
+margin:-40px auto 60px;
 background:white;
-border-radius:24px;
-padding:32px 20px;
-box-shadow:0 20px 40px rgba(0,0,0,.12);
+border-radius:28px;
+padding:36px 24px;
+box-shadow:0 25px 50px rgba(0,0,0,.15);
 }
 
+/* STEPS */
 .step{
-margin-bottom:28px;
-padding:24px;
-border-radius:20px;
+margin-bottom:32px;
+padding:26px;
+border-radius:22px;
 background:#fffdf4;
 border:1px solid #f1e2a6;
+opacity:0;
+transform:translateY(30px);
+transition:all .8s ease;
 }
-.step h2{color:var(--red);margin-top:0}
+.step.visible{
+opacity:1;
+transform:translateY(0);
+}
 
+.step h2{
+color:var(--red);
+margin-top:0;
+}
+
+/* INPUTS */
 textarea,input{
 width:100%;
 padding:14px;
 border-radius:14px;
 border:1px solid #ddd;
 font-size:16px;
-margin-top:10px;
+margin-top:12px;
 }
 
+/* PRODUCTS */
 .products{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-gap:16px;
-margin-top:12px;
+gap:18px;
+margin-top:16px;
 }
 .product{
-padding:18px;
-border-radius:18px;
+padding:20px;
+border-radius:20px;
 border:2px solid var(--yellow);
 text-align:center;
 background:white;
+transition:.3s;
+cursor:pointer;
+}
+.product:hover{
+transform:translateY(-6px) scale(1.02);
+box-shadow:0 14px 30px rgba(0,0,0,.12);
 }
 
+/* PREVIEW */
 .preview{
 margin-top:16px;
-padding:20px;
-border-radius:18px;
+padding:24px;
+border-radius:20px;
 background:linear-gradient(180deg,#fff,#fff3c4);
 border:1px dashed var(--gold);
 text-align:center;
@@ -78,25 +114,60 @@ text-align:center;
 .preview-box{
 background:var(--red);
 color:white;
-padding:18px;
-border-radius:14px;
+padding:22px;
+border-radius:16px;
+animation:pulse 3s infinite;
 }
 
+/* CTA */
 .cta{
-margin-top:30px;
+margin-top:36px;
 background:var(--red);
 color:white;
-padding:22px;
+padding:24px;
 text-align:center;
-border-radius:24px;
-font-size:20px;
+border-radius:28px;
+font-size:22px;
+cursor:pointer;
+box-shadow:0 0 0 rgba(198,40,40,.6);
+animation:glow 2.5s infinite;
 }
 
+/* FOOTER */
 .footer{
 text-align:center;
-padding:30px;
+padding:40px 20px;
 font-size:14px;
 opacity:.7;
+}
+
+/* SNOW */
+.snow{
+position:fixed;
+top:-10px;
+color:white;
+font-size:18px;
+pointer-events:none;
+animation:fall linear infinite;
+opacity:.8;
+}
+
+/* ANIMATIONS */
+@keyframes fall{
+to{transform:translateY(110vh)}
+}
+@keyframes fadeDown{
+from{opacity:0;transform:translateY(-20px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes glow{
+0%{box-shadow:0 0 0 rgba(198,40,40,.4)}
+50%{box-shadow:0 0 28px rgba(198,40,40,.8)}
+100%{box-shadow:0 0 0 rgba(198,40,40,.4)}
+}
+@keyframes pulse{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.03)}
 }
 </style>
 </head>
@@ -153,5 +224,31 @@ Pošalji Najlepšu želju
 Najlepša želja više nije reklama. Ona postaje nečija uspomena.
 </div>
 
+<script>
+// snow
+for(let i=0;i<30;i++){
+const s=document.createElement("div");
+s.className="snow";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=6+Math.random()*8+"s";
+s.innerHTML="❄";
+document.body.appendChild(s);
+}
+
+// reveal on scroll
+const steps=document.querySelectorAll(".step");
+const reveal=()=>{
+steps.forEach(step=>{
+const top=step.getBoundingClientRect().top;
+if(top<window.innerHeight-80){
+step.classList.add("visible");
+}
+});
+}
+window.addEventListener("scroll",reveal);
+reveal();
+</script>
+
 </body>
 </html>
+
